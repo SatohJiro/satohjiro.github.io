@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "Nguyen Tran Anh (SatohJiro)",
   vietnameseName: "Nguyễn Trần Anh",
-  title: "Nguyen Tran Anh | Software Engineer (Frontend)",
-  vietnameseTitle: "Nguyễn Trần Anh | Kỹ sư Phần mềm (Frontend)",
-  description: "Portfolio of Nguyen Tran Anh (SatohJiro) - Frontend-focused Software Engineer with 3+ years of experience in ReactJS, Next.js, Vue.js, and TypeScript, plus Spring Boot, FastAPI, and GPT-4 integration. Valedictorian, Nong Lam University.",
-  vietnameseDescription: "Hồ sơ cá nhân của Nguyễn Trần Anh (SatohJiro) - Kỹ sư Phần mềm chuyên Frontend, hơn 3 năm kinh nghiệm với ReactJS, Next.js, Vue.js, TypeScript, cùng Spring Boot, FastAPI và tích hợp GPT-4. Thủ khoa ĐH Nông Lâm TP.HCM.",
+  title: "Nguyen Tran Anh | Software Engineer",
+  vietnameseTitle: "Nguyễn Trần Anh | Kỹ sư phần mềm",
+  description: "Software engineer with nearly 4 years on enterprise web products: ahamo for NTT Docomo, CRM, HR and wealth management. React, Vue.js, TypeScript, Spring Boot and FastAPI. Based in Ho Chi Minh City.",
+  vietnameseDescription: "Kỹ sư phần mềm gần 4 năm kinh nghiệm với sản phẩm web doanh nghiệp: ahamo của NTT Docomo, CRM, nhân sự và quản lý tài sản. React, Vue.js, TypeScript, Spring Boot và FastAPI. TP. Hồ Chí Minh.",
   url: "https://satohjiro.github.io",
   ogImage: "https://satohjiro.github.io/og-image.png",
   links: {
@@ -22,12 +22,10 @@ export const siteConfig = {
     locationEn: "Ho Chi Minh City, Vietnam",
   },
   navItems: [
-    { id: "home", href: "#home", label: { en: "Home", vi: "Trang chủ" }, icon: "Home" },
-    { id: "about", href: "#about", label: { en: "About", vi: "Giới thiệu" }, icon: "User" },
+    { id: "projects", href: "#projects", label: { en: "Work", vi: "Dự án" }, icon: "Layers" },
     { id: "experience", href: "#experience", label: { en: "Experience", vi: "Kinh nghiệm" }, icon: "Briefcase" },
-    { id: "projects", href: "#projects", label: { en: "Projects", vi: "Dự án" }, icon: "Layers" },
     { id: "skills", href: "#skills", label: { en: "Skills", vi: "Kỹ năng" }, icon: "Cpu" },
-    { id: "awards", href: "#awards", label: { en: "Honors", vi: "Vinh danh" }, icon: "Award" },
+    { id: "about", href: "#about", label: { en: "How I work", vi: "Cách làm việc" }, icon: "User" },
     { id: "contact", href: "#contact", label: { en: "Contact", vi: "Liên hệ" }, icon: "Mail" },
   ],
 };

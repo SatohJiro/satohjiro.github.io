@@ -1,33 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "@/hooks/useLanguage";
 import { siteConfig } from "@/config/site";
 import { generatePersonJsonLd, generateWebSiteJsonLd } from "@/config/seo";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+// Drawn in Vietnam with full Vietnamese diacritics, so both languages set equally well.
+const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-display",
+  weight: ["400", "500", "600"],
+  variable: "--font-vietnam",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#090d16" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1e22" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -76,7 +66,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "Nguyen Tran Anh - Software Engineer (Frontend)",
+        alt: "Nguyen Tran Anh - Software Engineer",
       },
     ],
   },
@@ -122,7 +112,7 @@ export default function RootLayout({
   const websiteJsonLd = generateWebSiteJsonLd();
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" suppressHydrationWarning className={beVietnam.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -133,8 +123,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <body className="font-sans antialiased">
+        <ThemeProvider attribute="class" defaultTheme="system">
           <LanguageProvider>
             {children}
           </LanguageProvider>

@@ -1,249 +1,134 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import {
-  contactData,
-  summaryData,
-  educationData,
-  experienceData,
-  projectsData,
-  awardsData,
-} from "@/data/portfolio-content";
-import { resolveLocale, resolveLocaleArray } from "@/lib/locale";
-import { Printer, ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { awards, contact, education, experience, resumeSkills, summary } from "@/data/portfolio-content";
+import { ui } from "@/data/ui-content";
+import { telemetry } from "@/lib/telemetry";
+import type { Language } from "@/types";
 
-function ResumeContent() {
-  const searchParams = useSearchParams();
-  const urlLang = searchParams.get("lang") === "vi" ? "vi" : "en";
-  // URL decides the language until the visitor toggles it on the page.
-  const [pickedLang, setLang] = useState<"en" | "vi" | null>(null);
-  const lang = pickedLang ?? urlLang;
-  const isVi = lang === "vi";
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-5 print:mt-2.5">
+      <h2 className="mb-2 border-b border-[#12272c] pb-1 text-base font-semibold print:mb-1.5 print:text-[11pt]">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
-  const handlePrint = () => {
-    window.print();
-  };
+function Resume() {
+  const urlLang: Language = useSearchParams().get("lang") === "vi" ? "vi" : "en";
+  // The URL decides the language until the visitor switches it here.
+  const [picked, setPicked] = useState<Language | null>(null);
+  const lang = picked ?? urlLang;
+  const t = <T,>(value: { en: T; vi: T }) => value[lang];
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-6 px-4 sm:px-6 lg:px-8 print:p-0 print:bg-white print:text-slate-950">
-      {/* Floating Action Controls Bar (hidden during print) */}
-      <div className="no-print max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 p-4 border border-[var(--ed-hairline)] bg-[var(--ed-paper)]">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{isVi ? "Trở về Portfolio" : "Back to Portfolio"}</span>
+    <div className="min-h-dvh bg-panel px-4 py-6 sm:py-10 print:bg-white print:p-0">
+      <div className="no-print mx-auto mb-6 flex max-w-[210mm] flex-wrap items-center justify-between gap-4">
+        <Link href="/" className="inline-flex items-center gap-2 py-2 text-sm font-medium text-accent underline-offset-4 hover:underline">
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {t(ui.resume.back)}
         </Link>
-
-        <div className="flex items-center gap-3">
-          {/* Lang Selector */}
-          <div className="inline-flex rounded-xl p-0.5 border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5">
+        <div className="flex items-center gap-2 text-sm font-medium">
+          {(["en", "vi"] as const).map((code) => (
             <button
-              onClick={() => setLang("en")}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
-                !isVi ? "bg-blue-600 text-white shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
-              }`}
+              key={code}
+              onClick={() => setPicked(code)}
+              aria-pressed={lang === code}
+              className={`rounded-md px-3 py-2 ${lang === code ? "bg-tint" : "text-muted hover:text-ink"}`}
             >
-              English (ATS)
+              {code === "en" ? "English" : "Tiếng Việt"}
             </button>
-            <button
-              onClick={() => setLang("vi")}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
-                isVi ? "bg-blue-600 text-white shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
-              }`}
-            >
-              Tiếng Việt
-            </button>
-          </div>
-
+          ))}
           <button
-            onClick={handlePrint}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+            onClick={() => {
+              telemetry.track("download_cv", "print_button", { lang });
+              window.print();
+            }}
+            className="ml-2 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-on-accent hover:opacity-90"
           >
-            <Printer className="w-4 h-4" />
-            <span>{isVi ? "In / Lưu PDF" : "Print / Save PDF"}</span>
+            <Printer className="size-4" aria-hidden="true" />
+            {t(ui.resume.print)}
           </button>
         </div>
       </div>
 
-      {/* Print Tip Banner for Standalone page (hidden during print) */}
-      <div className="no-print max-w-4xl mx-auto mb-4 flex items-center gap-2 p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/40 text-xs text-blue-900 dark:text-blue-200 shadow-xs">
-        <Info className="w-4 h-4 shrink-0 text-blue-600 dark:text-blue-400" />
-        <span>
-          {isVi
-            ? "Mẹo in PDF chuẩn đẹp: Trong hộp thoại Print của trình duyệt, chọn khổ giấy A4, lề Default, và bỏ chọn mục 'Headers and footers' (Tiêu đề và chân trang) để không bị in kèm URL trang web."
-            : "Print Tip: In the browser print dialog, select Paper size: A4, Margins: Default, and UNCHECK 'Headers and footers' to remove browser URLs."}
-        </span>
-      </div>
-
-      {/* Main Resume Document Canvas (Monochromatic, Clean, A4-Optimized) */}
-      <main className="max-w-4xl mx-auto bg-white text-slate-950 p-8 sm:p-12 rounded-2xl shadow-xl space-y-5 font-sans text-xs sm:text-sm leading-relaxed border border-slate-200 print:p-0 print:border-none print:shadow-none print:rounded-none">
-        {/* Document Header */}
-        <header className="resume-header text-center space-y-1.5 border-b-2 border-slate-950 pb-4">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 uppercase">
-            NGUYEN TRAN ANH
-          </h1>
-          <div className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wide">
-            {isVi
-              ? "Kỹ sư Phần mềm | Lập trình viên Frontend"
-              : "Software Engineer | Frontend Developer"}
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
-            <span>{resolveLocale(contactData.location, isVi)}</span>
-            <span>•</span>
-            <span>{isVi ? "Điện thoại:" : "Phone:"} {contactData.phone}</span>
-            <span>•</span>
-            <span>Email: {contactData.email}</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-700 font-medium">
-            <span>LinkedIn: linkedin.com/in/satohjiro</span>
-            <span>•</span>
-            <span>GitHub: github.com/SatohJiro</span>
-            <span>•</span>
-            <span>Portfolio: satohjiro.github.io</span>
-          </div>
+      {/* Paper stays white with dark ink in both themes. */}
+      <main lang={lang} className="mx-auto max-w-[210mm] bg-white p-6 text-sm leading-relaxed text-[#12272c] shadow-sm sm:p-12 print:max-w-none print:p-0 print:text-[9pt] print:leading-[1.34] print:shadow-none">
+        <header>
+          <h1 className="text-3xl font-semibold tracking-tight print:text-[20pt]">{lang === "vi" ? siteConfig.vietnameseName : "Nguyen Tran Anh"}</h1>
+          <p className="mt-0.5 text-base print:text-[11pt]">{t(experience[0].title)}</p>
+          <p className="mt-2 text-[#4b6168]">
+            {t(contact.location)} | {contact.phone} | <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <br />
+            <a href={contact.linkedin}>linkedin.com/in/satohjiro</a> | <a href={contact.github}>github.com/SatohJiro</a> |{" "}
+            <a href={contact.portfolio}>satohjiro.github.io</a>
+          </p>
         </header>
 
-        {/* Section 1: Professional Summary */}
-        <section className="resume-section space-y-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-400 pb-0.5">
-            {isVi ? "TỔNG QUAN NĂNG LỰC" : "PROFESSIONAL SUMMARY"}
-          </h2>
-          <div className="text-xs text-slate-800 space-y-1 leading-normal">
-            <p>{isVi ? summaryData.vi[0] : summaryData.en[0]}</p>
-            <p>{isVi ? summaryData.vi[1] : summaryData.en[1]}</p>
-          </div>
-        </section>
+        <Block title={t(ui.resume.summary)}>
+          <p>{t(summary)}</p>
+        </Block>
 
-        {/* Section 2: Education (Clean 2-line structure) */}
-        <section className="resume-section space-y-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-400 pb-0.5">
-            {isVi ? "HỌC VẤN" : "EDUCATION"}
-          </h2>
-          <div className="resume-item space-y-0.5 text-xs text-slate-800">
-            <div className="flex justify-between items-baseline font-bold text-slate-950">
-              <span>{resolveLocale(educationData.school, isVi)}</span>
-              <span className="font-normal text-slate-700">
-                {resolveLocale(educationData.duration, isVi)}
-              </span>
-            </div>
-            <div className="flex justify-between items-baseline">
-              <span>{resolveLocale(educationData.degree, isVi)} — {resolveLocale(educationData.major, isVi)}</span>
-              <span className="font-semibold text-slate-950">GPA: {resolveLocale(educationData.gpa, isVi)}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Technical Skills */}
-        <section className="resume-section space-y-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-400 pb-0.5">
-            {isVi ? "KỸ NĂNG CHUYÊN MÔN" : "TECHNICAL SKILLS"}
-          </h2>
-          <div className="resume-item grid grid-cols-1 gap-1 text-xs text-slate-800">
-            <div>
-              <strong className="text-slate-950">{isVi ? "Frontend Nòng Cốt:" : "Core Frontend:"}</strong> ReactJS, Next.js (App Router), Vue.js (Vue 2/3), TypeScript, JavaScript (ES6+), HTML5/CSS3/SCSS, Tailwind CSS.
-            </div>
-            <div>
-              <strong className="text-slate-950">{isVi ? "Quản Lý State & Hiệu Năng:" : "State & Performance:"}</strong> Redux Toolkit, Zustand, Context API, Performance Profiling.
-            </div>
-            <div>
-              <strong className="text-slate-950">{isVi ? "Kiến Trúc & Backend:" : "Architecture & Backend:"}</strong> Micro-frontend Architecture, Java Spring Boot, Python (FastAPI), Node.js (NestJS, Express), Firebase, Supabase, RESTful APIs.
-            </div>
-            <div>
-              <strong className="text-slate-950">{isVi ? "Tích Hợp AI & Hàng Đợi:" : "AI & Messaging:"}</strong> OpenAI GPT-4 API Integration, Prompt Engineering, Doc2Vec NLP, RabbitMQ message queues.
-            </div>
-            <div>
-              <strong className="text-slate-950">{isVi ? "Cơ Sở Dữ Liệu & DevOps:" : "Databases & DevOps:"}</strong> PostgreSQL, MySQL, MongoDB, Docker, Git/GitHub, CMS Webrelease, Figma.
-            </div>
-          </div>
-        </section>
-
-        {/* Section 4: Work Experience */}
-        <section className="resume-section space-y-2.5">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-400 pb-0.5">
-            {isVi ? "KINH NGHIỆM LÀM VIỆC" : "WORK EXPERIENCE"}
-          </h2>
-
-          {experienceData.map((exp) => (
-            <div key={exp.id} className="resume-item space-y-1 text-xs">
-              <div className="flex justify-between items-baseline font-bold text-slate-950">
-                <span>
-                  {resolveLocale(exp.title, isVi)} — {exp.company} ({resolveLocale(exp.location, isVi)})
-                </span>
-                <span className="font-normal text-slate-700">{resolveLocale(exp.duration, isVi)}</span>
-              </div>
-              {exp.projectHighlights.map((p, idx) => (
-                <div key={idx} className="space-y-0.5 pl-2.5 border-l border-slate-300">
-                  <div className="font-semibold text-slate-900">
-                    {p.name} {p.client && (
-                      <span className="text-slate-600 font-normal">
-                        ({resolveLocale(p.client, isVi)})
-                      </span>
-                    )}
-                  </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-800">
-                    {resolveLocaleArray(p.responsibilities, isVi).map((r, rIdx) => (
-                      <li key={rIdx}>{r}</li>
-                    ))}
-                  </ul>
-                  <div className="text-[11px] text-slate-600 pt-0.5">
-                    <strong>{isVi ? "Công nghệ:" : "Tech:"}</strong> {p.technologies.join(", ")}
-                  </div>
-                </div>
-              ))}
-            </div>
+        <Block title={t(ui.resume.skills)}>
+          {resumeSkills.map((group) => (
+            <p key={group.label.en}>
+              <span className="font-semibold">{t(group.label)}:</span> {group.items.join(", ")}
+            </p>
           ))}
-        </section>
+        </Block>
 
-        {/* Section 5: Key Projects */}
-        <section className="resume-section space-y-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-400 pb-0.5">
-            {isVi ? "DỰ ÁN TIÊU BIỂU" : "KEY PROJECTS"}
-          </h2>
-          <div className="space-y-1.5 text-xs text-slate-800">
-            {projectsData.slice(0, 3).map((proj) => (
-              <div key={proj.id} className="resume-item space-y-0.5">
-                <div className="flex justify-between items-baseline font-bold text-slate-950">
-                  <span>
-                    {resolveLocale(proj.name, isVi)}{" "}
-                    {proj.badge && (
-                      <span className="font-normal text-slate-700">
-                        ({resolveLocale(proj.badge, isVi)})
-                      </span>
-                    )}
-                  </span>
-                  <span className="font-normal text-slate-700">
-                    {resolveLocale(proj.year, isVi)}
-                  </span>
+        <Block title={t(ui.resume.experience)}>
+          <div className="space-y-4 print:space-y-2">
+            {experience.map((role) => (
+              <div key={role.id}>
+                <div className="flex flex-wrap justify-between gap-x-4 break-after-avoid">
+                  <h3 className="font-semibold">
+                    {t(role.title)}, {role.company}
+                  </h3>
+                  <span className="text-[#4b6168]">{t(role.dates)}</span>
                 </div>
-                <p className="text-slate-800">{resolveLocale(proj.description, isVi)}</p>
-                <div className="text-[11px] text-slate-600">
-                  <strong>{isVi ? "Công nghệ:" : "Stack:"}</strong> {proj.technologies.join(", ")}
-                </div>
+                {role.projects.map((project) => (
+                  <div key={project.name} className="resume-item mt-1.5 print:mt-0.5">
+                    <h4 className="font-medium">{project.name}</h4>
+                    <ul className="list-disc pl-5">
+                      {t(project.points).map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <p className="text-[#4b6168]">{project.technologies.join(", ")}</p>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
-        </section>
+        </Block>
 
-        {/* Section 6: Honors & Awards */}
-        <section className="resume-section space-y-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-950 border-b border-slate-400 pb-0.5">
-            {isVi ? "GIẢI THƯỞNG & VINH DANH" : "HONORS & AWARDS"}
-          </h2>
-          <div className="resume-item space-y-1 text-xs text-slate-800">
-            {awardsData.map((award) => (
-              <div key={award.id} className="flex justify-between items-baseline">
-                <span>
-                  <strong className="text-slate-950">{resolveLocale(award.title, isVi)}</strong> — {resolveLocale(award.organization, isVi)}
-                </span>
-                <span className="font-normal text-slate-700">{award.year}</span>
-              </div>
-            ))}
+        <Block title={t(ui.resume.education)}>
+          <div className="resume-item">
+            <div className="flex flex-wrap justify-between gap-x-4">
+              <h3 className="font-semibold">{t(education.school)}</h3>
+              <span className="text-[#4b6168]">{education.years}</span>
+            </div>
+            <p>
+              {t(education.degree)}. GPA {education.gpa}
+            </p>
           </div>
-        </section>
+        </Block>
+
+        <Block title={t(ui.resume.awards)}>
+          <ul className="resume-item list-disc pl-5">
+            {awards.map((award) => (
+              <li key={award.id}>
+                {t(award.title)}, {t(award.organization)}, {award.year}
+              </li>
+            ))}
+          </ul>
+        </Block>
       </main>
     </div>
   );
@@ -251,8 +136,8 @@ function ResumeContent() {
 
 export default function ResumePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs">Loading resume...</div>}>
-      <ResumeContent />
+    <Suspense fallback={<div className="min-h-dvh bg-panel" />}>
+      <Resume />
     </Suspense>
   );
 }

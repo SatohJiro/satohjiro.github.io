@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { editorialContent } from "@/data/editorial-content";
+import { ui } from "@/data/ui-content";
 import { filterOsCommands, type OsCommandDef } from "@/lib/os-commands";
 import type { LucideIcon } from "lucide-react";
 import { telemetry } from "@/lib/telemetry";
@@ -26,7 +26,7 @@ export function CommandPalette({ open, onClose, commands }: CommandPaletteProps)
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const t = editorialContent.palette;
+  const t = ui.palette;
 
   const filtered = useMemo(() => {
     const defs = filterOsCommands(commands, query);
@@ -81,7 +81,7 @@ export function CommandPalette({ open, onClose, commands }: CommandPaletteProps)
       : group === "jump" ? t.groupJump.en : t.groupAction.en;
     return (
       <div key={group}>
-        <div className="px-4 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ed-muted)]">
+        <div className="px-4 pb-1 pt-3 text-xs text-muted">
           {title}
         </div>
         {items.map((cmd) => {
@@ -99,8 +99,8 @@ export function CommandPalette({ open, onClose, commands }: CommandPaletteProps)
               }}
               className={`flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left transition-colors ${
                 isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-[var(--ed-ink)] hover:bg-blue-500/10"
+                  ? "bg-accent text-on-accent"
+                  : "text-ink hover:bg-panel"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -109,10 +109,10 @@ export function CommandPalette({ open, onClose, commands }: CommandPaletteProps)
               </span>
               {cmd.hint && (
                 <kbd
-                  className={`rounded border px-1.5 font-mono text-[10px] ${
+                  className={`rounded border px-1.5 text-xs ${
                     isActive
-                      ? "border-white/30 text-white/80"
-                      : "border-[var(--ed-hairline)] text-[var(--ed-muted)]"
+                      ? "border-on-accent"
+                      : "border-line text-muted"
                   }`}
                 >
                   {cmd.hint}
@@ -127,32 +127,32 @@ export function CommandPalette({ open, onClose, commands }: CommandPaletteProps)
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-start justify-center bg-black/45 px-4 pt-[14vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-start justify-center bg-black/50 px-4 pt-[14vh]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={isVi ? t.placeholder.vi : t.placeholder.en}
     >
       <div
-        className="ed-palette-pop w-full max-w-lg overflow-hidden border border-[var(--ed-hairline)] bg-[var(--ed-paper)] shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-lg border bg-ground shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 border-b border-[var(--ed-hairline)] px-4">
+        <div className="flex items-center gap-2 border-b border-line px-4">
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder={isVi ? t.placeholder.vi : t.placeholder.en}
-            className="h-12 w-full bg-transparent font-mono text-sm text-[var(--ed-ink)] outline-none placeholder:text-[var(--ed-muted)]"
+            className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted"
             aria-label={isVi ? t.placeholder.vi : t.placeholder.en}
           />
-          <kbd className="shrink-0 rounded border border-[var(--ed-hairline)] px-1.5 font-mono text-[10px] text-[var(--ed-muted)]">
+          <kbd className="shrink-0 rounded border border-line px-1.5 text-xs text-muted">
             esc
           </kbd>
         </div>
         <div className="max-h-[46vh] overflow-y-auto py-1">
           {filtered.length === 0 ? (
-            <div className="px-4 py-8 text-center font-mono text-sm text-[var(--ed-muted)]">
+            <div className="px-4 py-8 text-center text-sm text-muted">
               {isVi ? t.empty.vi : t.empty.en}
             </div>
           ) : (
@@ -162,11 +162,11 @@ export function CommandPalette({ open, onClose, commands }: CommandPaletteProps)
             </>
           )}
         </div>
-        <div className="flex items-center gap-4 border-t border-[var(--ed-hairline)] px-4 py-2.5 font-mono text-[10px] text-[var(--ed-muted)]">
+        <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-xs text-muted">
           <span className="flex items-center gap-1">
-            <CornerDownLeft className="h-3 w-3" /> select
+            <CornerDownLeft className="h-3 w-3" /> {isVi ? ui.palette.select.vi : ui.palette.select.en}
           </span>
-          <span>↑↓ navigate</span>
+          <span>↑↓ {isVi ? ui.palette.navigate.vi : ui.palette.navigate.en}</span>
           <span className="ml-auto">⌘K</span>
         </div>
       </div>

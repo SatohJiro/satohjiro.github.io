@@ -7,7 +7,7 @@ export function generatePersonJsonLd(lang: 'en' | 'vi' = 'en') {
     "@type": "Person",
     "name": "Nguyen Tran Anh",
     "alternateName": ["Nguyễn Trần Anh", "SatohJiro"],
-    "jobTitle": isEn ? "Software Engineer (Frontend)" : "Kỹ sư Phần mềm (Frontend)",
+    "jobTitle": isEn ? "Software Engineer" : "Kỹ sư phần mềm",
     "description": isEn ? siteConfig.description : siteConfig.vietnameseDescription,
     "url": siteConfig.url,
     "image": siteConfig.ogImage,
@@ -24,7 +24,7 @@ export function generatePersonJsonLd(lang: 'en' | 'vi' = 'en') {
     "hasCredential": [
       {
         "@type": "EducationalOccupationalCredential",
-        "name": "Engineer's Degree in Information Technology (Excellent, GPA 3.6/4.0)",
+        "name": "Engineer's Degree in Information Technology (GPA 3.6/4.0)",
         "credentialCategory": "degree",
         "recognizedBy": {
           "@type": "EducationalOrganization",

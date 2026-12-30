@@ -7,12 +7,15 @@
 ---
 
 ## 1. UBIQUITOUS LANGUAGE & DOMAIN TERMS
-- **Chapter:** A numbered homepage section (`01 About` … `06 Contact`) rendered with `ChapterHeader.tsx`; ids and copy live in `src/data/editorial-content.ts`.
-- **Command Palette:** `⌘K` / `Ctrl+K` launcher (`CommandPalette.tsx` + `usePaletteCommands.ts`) for jumps and actions; filtering in `src/lib/os-commands.ts` (filename kept from the retired SatohOS phase).
-- **ATS Resume Modal:** Semantic resume viewer modal (`ResumeModal.tsx`) with print, JSON export, and full-screen route link (`/resume`). Defaults to the site language.
-- **Privacy Telemetry Drawer:** Zero-tracking, localized in-memory audit drawer (`PrivacyTelemetryDrawer.tsx`) logging user interaction events (`click`, `search`, `theme_toggle`).
-- **Pixel Version RPG:** Alternate 8-bit retro gaming edition of the portfolio hosted at `pixel-portfolio-swart.vercel.app`, accessible via `PixelVersionFloatButton.tsx`.
-- **Content honesty rules (tested):** Project cards only link to real repositories (never the bare GitHub profile); copy never implies employment at a client/vendor (e.g. Salesforce); the 2019–2023 cohort is never called "Class of 2019".
+- **Case study:** One entry of `caseStudies` in `src/data/portfolio-content.ts`: context, what Anh did, result, and a system diagram.
+- **System diagram:** `SystemDiagram.tsx`. Filled nodes are parts Anh worked on (`mine: true`); dashed nodes are systems they connect to.
+- **Career bar:** The hero timeline, drawn to scale from role dates by `src/lib/career.ts`.
+- **Skills matrix:** Technology by project (`stackMatrix`). A technology is listed only with a project as evidence.
+- **Command Palette:** `Ctrl+K` / `⌘K` launcher (`CommandPalette.tsx` + `usePaletteCommands.ts`); filtering in `src/lib/os-commands.ts`.
+- **Resume:** `/resume` (`?lang=vi` for Vietnamese), printed to PDF from the browser. Same data as the homepage.
+- **Interaction log:** Browser-only log shown in `PrivacyTelemetryDrawer.tsx`; nothing is sent anywhere.
+- **Pixel Version RPG:** Alternate 8-bit retro gaming edition of the portfolio hosted at `pixel-portfolio-swart.vercel.app`, linked in the footer.
+- **Content honesty rules (tested):** finished roles never read as current; no unverified metrics; no technology without evidence; no implied employment at a client or vendor; no project links to the bare GitHub profile.
 
 ---
 
@@ -20,17 +23,18 @@
 - `DESIGN_VARIANCE: 4/10` (Disciplined, clean, senior-engineer portfolio).
 - `MOTION_INTENSITY: 5/10` (Micro-animations, smooth hover states, respects `prefers-reduced-motion`).
 - `VISUAL_DENSITY: 6/10` (Comfortable breathing room, compact technical precision).
-- **The Lila Rule Palette:** Slate neutral base (`#090d16` in dark mode, `#f8fafc` in light mode) + single Electric Blue accent (`#2563eb` / `#3b82f6`). Prohibited: AI purple/cyan clashing gradients.
+- **Palette:** Petrol ink on white (`#12272c` / `#ffffff`) or light on deep petrol (`#e7eff0` / `#0f1e22`), one petrol accent (`#1c6670` / `#83c5cb`). Tokens live in `globals.css`.
+- **Type:** Be Vietnam Pro only, weights 400, 500 and 600.
 - **Hero Viewport Discipline:** `min-h-[100dvh]`, 2-line title max, description strictly under 20 words, 4-item stack.
-- **Eyebrow Discipline:** Maximum 1 badge per 3 sections to eliminate visual noise.
+- **No eyebrows, numbered sections or monospace labels.** One page-load animation: the career bar.
 
 ---
 
 ## 3. ARCHITECTURE DECISION RECORDS (ADRs)
 
 ### ADR-001: Tailwind v4 Theme Font Binding
-- **Decision:** Fonts `--font-geist-sans` and `--font-geist-mono` injected from Next.js fonts are bound in `@theme` in `globals.css` to `--font-sans` and `--font-mono`.
-- **Rationale:** Ensures `font-sans` and `font-mono` utilities work natively without Tailwind v3 configuration files.
+- **Decision:** The Next.js font variable `--font-vietnam` is bound to `--font-sans` with `@theme inline` in `globals.css`.
+- **Rationale:** Ensures `font-sans` works natively without Tailwind v3 configuration files.
 
 ### ADR-002: Vitest Harness for Data & Logic Integrity
 - **Decision:** Use Vitest 3 (`vitest@^3.0.0`) with `@vitejs/plugin-react` in `vitest.config.ts`.
@@ -57,3 +61,7 @@
 ### ADR-007: Build-time OG Image via Static Route Handler
 - **Decision:** `src/app/og-image.png/route.tsx` returns an `ImageResponse` with `dynamic = "force-static"`, exported to `out/og-image.png`.
 - **Rationale:** Keeps a stable `.png` URL (`siteConfig.ogImage`) with correct content type on GitHub Pages; the `opengraph-image` file convention emits a hashed URL instead.
+
+### ADR-008: Case Studies with System Diagrams Supersede the Editorial Layout
+- **Decision:** The numbered editorial chapters, project cards with stock cover art, project modal and resume modal were replaced by a hero career bar, inline case studies with system diagrams, and a skills matrix. `/resume` is the only resume view.
+- **Rationale:** Hiring managers need scope and evidence, not decoration. Diagrams state which parts Anh worked on; the matrix ties every skill to a project.
