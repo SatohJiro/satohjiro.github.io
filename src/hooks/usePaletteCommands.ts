@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { FileDown, Sun, Moon, Languages, Copy, Zap } from "lucide-react";
+import { FileDown, Sun, Moon, Languages, Copy } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { contactData } from "@/data/portfolio-content";
-import { editorialContent } from "@/data/editorial-content";
+import { contact } from "@/data/portfolio-content";
+import { ui } from "@/data/ui-content";
 import { useLanguage } from "@/hooks/useLanguage";
 import { telemetry } from "@/lib/telemetry";
 import { resolveOsIcon } from "@/components/os/os-icons";
@@ -17,14 +18,15 @@ function loc(v: { readonly en: string; readonly vi: string }): { en: string; vi:
 }
 
 function scrollToHref(href: string) {
-  document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector(href)?.scrollIntoView();
 }
 
-export function usePaletteCommands(onOpenResumeModal: () => void) {
+export function usePaletteCommands() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const { toggleLanguage, isVi } = useLanguage();
+  const { toggleLanguage, language } = useLanguage();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -38,12 +40,22 @@ export function usePaletteCommands(onOpenResumeModal: () => void) {
   }, []);
 
   useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2200);
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2200);
     return () => window.clearTimeout(timer);
-  }, [toast]);
+  }, [copied]);
 
   const dark = resolvedTheme === "dark";
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+    } catch {
+      return; // clipboard unavailable (insecure context or permission denied)
+    }
+    setCopied(true);
+    telemetry.track("click", "copy_email");
+  };
 
   const commands: PaletteCommand[] = [
     ...siteConfig.navItems.map((item) => ({
@@ -56,19 +68,19 @@ export function usePaletteCommands(onOpenResumeModal: () => void) {
     })),
     {
       id: "resume",
-      label: loc(editorialContent.palette.actionResume),
+      label: loc(ui.palette.actionResume),
       hint: "CV",
       keywords: ["cv", "download", "pdf", "resume"],
       group: "action",
       icon: FileDown,
       run: () => {
         telemetry.track("download_cv", "palette");
-        onOpenResumeModal();
+        router.push(`/resume/?lang=${language}`);
       },
     },
     {
       id: "theme",
-      label: loc(editorialContent.palette.actionTheme),
+      label: loc(ui.palette.actionTheme),
       keywords: ["dark", "light", "mode", "sang", "toi", "giao dien"],
       group: "action",
       icon: dark ? Sun : Moon,
@@ -79,7 +91,7 @@ export function usePaletteCommands(onOpenResumeModal: () => void) {
     },
     {
       id: "language",
-      label: loc(editorialContent.palette.actionLanguage),
+      label: loc(ui.palette.actionLanguage),
       keywords: ["en", "vi", "english", "vietnamese", "tieng viet", "ngon ngu"],
       group: "action",
       icon: Languages,
@@ -87,35 +99,15 @@ export function usePaletteCommands(onOpenResumeModal: () => void) {
     },
     {
       id: "copy-email",
-      label: loc(editorialContent.palette.actionCopyEmail),
+      label: loc(ui.contact.copy),
       keywords: ["contact", "mail", "email", "lien he"],
       group: "action",
       icon: Copy,
-      run: async () => {
-        try {
-          await navigator.clipboard.writeText(contactData.email);
-          setToast(isVi ? editorialContent.palette.copied.vi : editorialContent.palette.copied.en);
-          telemetry.track("click", "palette_copy_email");
-        } catch {
-          // clipboard unavailable — no-op
-        }
-      },
-    },
-    {
-      id: "hire",
-      label: loc(editorialContent.palette.actionHire),
-      hint: "!",
-      keywords: ["recruit", "interview", "job", "tuyen dung", "phong van"],
-      group: "action",
-      icon: Zap,
-      run: () => {
-        telemetry.track("click", "palette_hire");
-        scrollToHref("#contact");
-      },
+      run: copyEmail,
     },
   ];
 
   const openPalette = useCallback(() => setOpen(true), []);
 
-  return { paletteOpen: open, setPaletteOpen: setOpen, openPalette, commands, toast };
+  return { paletteOpen: open, setPaletteOpen: setOpen, openPalette, commands, copyEmail, copied };
 }

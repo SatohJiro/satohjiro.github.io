@@ -1,154 +1,82 @@
 "use client";
 
-import React, { useState } from "react";
+import { Fragment, useState } from "react";
+import { alsoUsed, matrixProjects, stackMatrix } from "@/data/portfolio-content";
+import { ui } from "@/data/ui-content";
 import { useLanguage } from "@/hooks/useLanguage";
-import { skillsData } from "@/data/portfolio-content";
 import { resolveLocale } from "@/lib/locale";
-import { Search } from "lucide-react";
-import { telemetry } from "@/lib/telemetry";
-import { ChapterHeader } from "../editorial/ChapterHeader";
-import { Reveal } from "../editorial/Reveal";
+import { Section } from "./Section";
 
 export function SkillsSection() {
-  const { isVi } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-
-  const handleCategorySelect = (id: string) => {
-    setSelectedCategory(id);
-    telemetry.track("click", `filter_skills_${id}`);
-  };
-
-  const displayedCategories = skillsData
-    .filter((cat) => {
-      if (selectedCategory === "all") return true;
-      return cat.id === selectedCategory;
-    })
-    .map((cat) => {
-      if (!searchQuery.trim()) return cat;
-      const q = searchQuery.toLowerCase();
-      const filteredSkills = cat.skills.filter(
-        (s) =>
-          s.name.toLowerCase().includes(q) ||
-          resolveLocale(s.description, isVi).toLowerCase().includes(q)
-      );
-      return { ...cat, skills: filteredSkills };
-    })
-    .filter((cat) => cat.skills.length > 0);
+  const { isVi, t } = useLanguage();
+  const [column, setColumn] = useState<string | null>(null);
+  const nameOf = (id: string) => resolveLocale(matrixProjects.find((p) => p.id === id)?.name, isVi);
 
   return (
-    <section id="skills" className="relative scroll-mt-20 py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[92rem]">
-        <Reveal>
-          <ChapterHeader id="skills" />
-        </Reveal>
-
-        {/* Filter index + search */}
-        <Reveal delay={60}>
-          <div className="mt-8 flex flex-col gap-4 border-b border-[var(--ed-hairline)] pb-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <button
-                onClick={() => handleCategorySelect("all")}
-                className={`font-mono text-sm transition-colors cursor-pointer ${
-                  selectedCategory === "all"
-                    ? "text-blue-600 dark:text-blue-400"
-                    : "text-[var(--ed-muted)] hover:text-[var(--ed-ink)]"
-                }`}
-                aria-pressed={selectedCategory === "all"}
-              >
-                <span className={selectedCategory === "all" ? "underline decoration-2 underline-offset-8" : ""}>
-                  {isVi ? "Tất cả" : "All"}
-                </span>
-              </button>
-              {skillsData.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => handleCategorySelect(cat.id)}
-                    className={`font-mono text-sm transition-colors cursor-pointer ${
-                      isSelected
-                        ? "text-blue-600 dark:text-blue-400"
-                        : "text-[var(--ed-muted)] hover:text-[var(--ed-ink)]"
-                    }`}
-                    aria-pressed={isSelected}
-                  >
-                    <span className={isSelected ? "underline decoration-2 underline-offset-8" : ""}>
-                      {resolveLocale(cat.label, isVi).split("(")[0].trim()}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="relative w-full lg:w-64">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ed-muted)]" />
-              <input
-                type="text"
-                placeholder={isVi ? "Tìm kiếm kỹ năng…" : "Search skills…"}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full border border-[var(--ed-hairline)] bg-transparent py-2 pl-9 pr-3 font-mono text-xs text-[var(--ed-ink)] outline-none placeholder:text-[var(--ed-muted)] focus:border-blue-500/60"
-                aria-label={isVi ? "Tìm kiếm kỹ năng" : "Search skills"}
-              />
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Skill index */}
-        <div className="mt-10 grid grid-cols-1 gap-px border border-[var(--ed-hairline)] bg-[var(--ed-hairline)] md:grid-cols-2">
-          {displayedCategories.map((category, ci) => (
-            <Reveal key={category.id} delay={Math.min(ci, 3) * 60} className="bg-[var(--ed-paper)]">
-              <div className="flex h-full flex-col p-6 sm:p-8">
-                <div className="flex items-baseline justify-between gap-4 border-b border-[var(--ed-hairline)] pb-4">
-                  <h3 className="font-display text-lg font-bold tracking-tight text-[var(--ed-ink)]">
-                    {resolveLocale(category.label, isVi)}
-                  </h3>
-                  <span className="shrink-0 font-mono text-xs text-[var(--ed-muted)]">
-                    {category.skills.length} {isVi ? "mục" : "items"}
-                  </span>
-                </div>
-                {category.description && (
-                  <p className="mt-3 text-[13px] leading-relaxed text-[var(--ed-muted)]">
-                    {resolveLocale(category.description, isVi)}
-                  </p>
-                )}
-
-                <ol className="mt-5 flex-1 space-y-0 border-t border-[var(--ed-hairline)]">
-                  {category.skills.map((skill, sIdx) => (
-                    <li
-                      key={sIdx}
-                      className="border-b border-[var(--ed-hairline)] py-3.5 transition-colors hover:bg-blue-500/[0.04]"
-                    >
-                      <div className="flex items-baseline justify-between gap-3">
-                        <span className="text-sm font-semibold text-[var(--ed-ink)]">
-                          {skill.name}
+    <Section id="skills" title={t(ui.skills.title)} intro={t(ui.skills.intro)}>
+      {/* Wide screens: technology by project. Hovering a column follows one project down the stack. */}
+      <table className="hidden w-full table-fixed border-collapse text-left lg:table" onMouseLeave={() => setColumn(null)}>
+        <thead>
+          <tr className="text-sm">
+            <th scope="col" className="w-[22%] pb-4 font-normal text-muted">
+              {t(ui.skills.technology)}
+            </th>
+            {matrixProjects.map((p) => (
+              <th key={p.id} scope="col" onMouseEnter={() => setColumn(p.id)} className={`px-3 pb-4 pt-3 align-bottom font-semibold transition-colors ${column === p.id ? "bg-panel" : ""}`}>
+                {resolveLocale(p.name, isVi)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {stackMatrix.map((group) => (
+            <Fragment key={group.id}>
+              <tr>
+                <th scope="colgroup" colSpan={matrixProjects.length + 1} className="border-t border-ink/40 pb-1.5 pt-5 text-sm font-normal text-muted">
+                  {t(group.label)}
+                </th>
+              </tr>
+              {group.rows.map((row) => (
+                <tr key={row.name} className="group">
+                  <th scope="row" className="py-1.5 font-medium">
+                    {row.name}
+                  </th>
+                  {matrixProjects.map((p) => (
+                    <td key={p.id} onMouseEnter={() => setColumn(p.id)} className={`px-3 py-1.5 transition-colors group-hover:bg-panel ${column === p.id ? "bg-panel" : ""}`}>
+                      {row.projects.includes(p.id) ? (
+                        <span className="block h-4 rounded-sm bg-accent">
+                          <span className="sr-only">{t(ui.skills.used)}</span>
                         </span>
-                        {skill.tag && (
-                          <span
-                            className={`shrink-0 font-mono text-[11px] ${
-                              skill.highlight
-                                ? "font-semibold text-blue-600 dark:text-blue-400"
-                                : "text-[var(--ed-muted)]"
-                            }`}
-                          >
-                            {resolveLocale(skill.tag, isVi)}
-                          </span>
-                        )}
-                      </div>
-                      {skill.description && (
-                        <p className="mt-1 text-[13px] leading-relaxed text-[var(--ed-muted)]">
-                          {resolveLocale(skill.description, isVi)}
-                        </p>
-                      )}
-                    </li>
+                      ) : null}
+                    </td>
                   ))}
-                </ol>
-              </div>
-            </Reveal>
+                </tr>
+              ))}
+            </Fragment>
           ))}
-        </div>
+        </tbody>
+      </table>
+
+      {/* Small screens: the same data as a list. */}
+      <div className="space-y-8 lg:hidden">
+        {stackMatrix.map((group) => (
+          <div key={group.id}>
+            <h3 className="text-sm text-muted">{t(group.label)}</h3>
+            <dl className="mt-2">
+              {group.rows.map((row) => (
+                <div key={row.name} className="grid grid-cols-[9.5rem_1fr] gap-3 border-t py-2.5">
+                  <dt className="font-medium">{row.name}</dt>
+                  <dd className="text-muted">{row.projects.map(nameOf).join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
-    </section>
+
+      <p className="mt-10 border-t pt-6 leading-relaxed text-muted">
+        <span className="font-medium text-ink">{t(ui.skills.also)}:</span> {alsoUsed.join(", ")}
+      </p>
+    </Section>
   );
 }

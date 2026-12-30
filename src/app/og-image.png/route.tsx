@@ -14,38 +14,25 @@ export function GET() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#090d16",
-          color: "#f8fafc",
+          background: "#ffffff",
+          color: "#12272c",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#94a3b8" }}>
-          <span>satohjiro.github.io</span>
-          <span>Ho Chi Minh City, Vietnam</span>
+        <div style={{ display: "flex", fontSize: 34 }}>Nguyen Tran Anh</div>
+        <div style={{ display: "flex", fontSize: 88, letterSpacing: "-0.03em", lineHeight: 1.08 }}>
+          Software engineer for enterprise web products
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 120, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>
-            Nguyen Tran Anh
-            <span style={{ color: "#3b82f6" }}>.</span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          <div style={{ display: "flex", gap: 6, height: 32 }}>
+            <div style={{ width: 227, background: "#cfe1e2" }} />
+            <div style={{ width: 151, background: "#a9cacd" }} />
+            <div style={{ width: 510, background: "#1c6670" }} />
+            <div style={{ flexGrow: 1, border: "3px dashed #1c6670" }} />
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 40, color: "#60a5fa" }}>
-            Software Engineer — Frontend
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#4b6168" }}>
+            <span>React, Vue.js, TypeScript, Spring Boot</span>
+            <span>satohjiro.github.io</span>
           </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: 40,
-            paddingTop: 28,
-            borderTop: "1px solid #1e293b",
-            fontSize: 28,
-            color: "#cbd5e1",
-          }}
-        >
-          <span>3+ years</span>
-          <span>React / Vue.js / Next.js / TypeScript</span>
-          <span>Valedictorian, NLU</span>
         </div>
       </div>
     ),

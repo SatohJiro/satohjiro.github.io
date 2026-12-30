@@ -1,146 +1,28 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { ui } from "@/data/ui-content";
 import { useLanguage } from "@/hooks/useLanguage";
-import { resolveLocale } from "@/lib/locale";
-import { Mail, Phone, ShieldCheck, Activity } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "../icons/BrandIcons";
-import { telemetry } from "@/lib/telemetry";
 
-interface FooterProps {
-  onOpenPrivacyDrawer: () => void;
-  onOpenResumeModal: () => void;
-}
+const PIXEL_URL = "https://pixel-portfolio-swart.vercel.app/";
 
-export function Footer({ onOpenPrivacyDrawer, onOpenResumeModal }: FooterProps) {
-  const { isVi } = useLanguage();
-  const currentYear = new Date().getFullYear();
+export function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
+  const { isVi, t } = useLanguage();
+  const link = "py-1 transition-colors hover:text-ink";
 
   return (
-    <footer className="relative z-10 border-t border-[var(--ed-hairline)] bg-[var(--ed-paper)] py-12 mt-20">
-      <div className="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-[var(--ed-hairline)]">
-          {/* Col 1: Identity */}
-          <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-mono font-extrabold text-xs text-white tracking-wider shrink-0">
-                NTA
-              </div>
-              <div>
-                <div className="font-bold text-base text-slate-900 dark:text-white">
-                  {isVi ? "Nguyễn Trần Anh" : "Nguyen Tran Anh"}
-                </div>
-                <div className="text-xs text-slate-600 dark:text-slate-400">
-                  {isVi ? "Kỹ sư Phần mềm | Thủ khoa ĐH Nông Lâm" : "Software Engineer | Valedictorian"}
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
-              {isVi
-                ? "Phát triển các ứng dụng Web chất lượng cao với Next.js, React, Vue.js, Spring Boot, FastAPI và ứng dụng AI GPT-4."
-                : "Building responsive web applications with Next.js, React, Vue.js, Spring Boot, FastAPI, and GPT-4 AI."}
-            </p>
-
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => telemetry.track("click", "footer_github")}
-                className="p-2.5 rounded-lg border border-[var(--ed-hairline)] text-[var(--ed-muted)] hover:text-blue-600 hover:border-blue-500/50 transition-all cursor-pointer"
-                aria-label="GitHub Profile"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => telemetry.track("click", "footer_linkedin")}
-                className="p-2.5 rounded-lg border border-[var(--ed-hairline)] text-[var(--ed-muted)] hover:text-blue-600 hover:border-blue-500/50 transition-all cursor-pointer"
-                aria-label="LinkedIn Profile"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.links.email}
-                onClick={() => telemetry.track("click", "footer_email")}
-                className="p-2.5 rounded-lg border border-[var(--ed-hairline)] text-[var(--ed-muted)] hover:text-blue-600 hover:border-blue-500/50 transition-all cursor-pointer"
-                aria-label="Send Email"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.links.phone}
-                onClick={() => telemetry.track("click", "footer_phone")}
-                className="p-2.5 rounded-lg border border-[var(--ed-hairline)] text-[var(--ed-muted)] hover:text-blue-600 hover:border-blue-500/50 transition-all cursor-pointer"
-                aria-label="Call Phone"
-              >
-                <Phone className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Col 2: Navigation */}
-          <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {isVi ? "Điều hướng nhanh" : "Quick Links"}
-            </div>
-            <ul className="space-y-2 text-xs">
-              {siteConfig.navItems.slice(0, 5).map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={item.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                  >
-                    {resolveLocale(item.label, isVi)}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <button
-                  onClick={onOpenResumeModal}
-                  className="text-blue-600 dark:text-blue-400 hover:underline transition-colors cursor-pointer font-medium"
-                >
-                  {isVi ? "Xem CV Online" : "Online ATS Resume"}
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Privacy & Telemetry */}
-          <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>{isVi ? "Quyền riêng tư" : "Privacy by Design"}</span>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              {isVi
-                ? "Website tuân thủ GDPR/CCPA. 100% không dùng Cookie bên thứ 3, không thu thập IP và không lưu dữ liệu cá nhân."
-                : "GDPR/CCPA compliant. 100% cookie-free, no IP logging, and zero personal data stored."}
-            </p>
-            <button
-              onClick={onOpenPrivacyDrawer}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--ed-hairline)] px-4 py-2 text-xs font-semibold text-[var(--ed-muted)] transition-colors hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
-            >
-              <Activity className="w-3 h-3" />
-              {isVi ? "Xem Telemetry Log" : "View Telemetry"}
-            </button>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-4">
-          <div>
-            © {currentYear} Nguyen Tran Anh (SatohJiro). All rights reserved.
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="font-mono">Built with Next.js</span>
-            <span className="font-mono">v1.0.0</span>
-          </div>
+    <footer className="border-t">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-7 text-sm text-muted sm:px-8">
+        <span>
+          © {new Date().getFullYear()} {isVi ? siteConfig.vietnameseName : "Nguyen Tran Anh"}
+        </span>
+        <div className="flex flex-wrap gap-x-7 gap-y-2">
+          <a href={PIXEL_URL} target="_blank" rel="noopener noreferrer" className={link}>
+            {t(ui.footer.pixel)}
+          </a>
+          <button onClick={onOpenPrivacy} className={link}>
+            {t(ui.footer.privacy)}
+          </button>
         </div>
       </div>
     </footer>

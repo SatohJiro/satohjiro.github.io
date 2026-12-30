@@ -8,7 +8,7 @@
 [![Vitest](https://img.shields.io/badge/Tests-Vitest-brightgreen?style=flat-square&logo=vitest)](https://vitest.dev/)
 [![Privacy: Zero Tracking](https://img.shields.io/badge/Privacy-Zero%20Tracking-emerald?style=flat-square)](https://satohjiro.github.io/)
 
-> Bilingual (EN/VI) personal portfolio of **Nguyen Tran Anh (SatohJiro)** — frontend-focused Software Engineer, Valedictorian of Nong Lam University (GPA 3.6/4.0). Statically exported Next.js site with an editorial layout, print-ready resume, and no third-party tracking.
+> Bilingual (EN/VI) personal portfolio of **Nguyen Tran Anh (SatohJiro)** — frontend-focused Software Engineer, Valedictorian of Nong Lam University (GPA 3.6/4.0). Statically exported Next.js site with case studies, system diagrams, print-ready resume, and no third-party tracking.
 
 🌐 **Production Deployment:** [https://satohjiro.github.io/](https://satohjiro.github.io/)  
 🎮 **Alternative 8-Bit Pixel Edition:** [https://pixel-portfolio-swart.vercel.app/](https://pixel-portfolio-swart.vercel.app/)
@@ -19,10 +19,11 @@
 
 | Feature | Technical Implementation |
 | :--- | :--- |
-| **Editorial Layout** | Numbered chapters (`ChapterHeader`), hairline grids, and a portal-based `Modal`, themed through `--ed-*` CSS variables on Tailwind CSS v4. |
-| **Anti-Slop Design Discipline** | Adheres to the **Lila Rule**: Slate neutral backdrop (`#090d16` / `#f8fafc`) paired with a single Electric Blue accent (`#2563eb`), strictly avoiding AI purple/cyan gradient slop. |
+| **Case studies** | Each project states context, work done and result, next to a diagram that marks the parts worked on (`SystemDiagram.tsx`). |
+| **Skills matrix** | Technology by project, from one data source, so every skill has evidence. |
+| **Content rules as tests** | Vitest checks EN/VI parity and blocks outdated roles, unverified metrics and unsupported skills. |
 | **ATS-Standard Resume Engine** | Dedicated standalone route (`/resume`) with CSS print-media queries, exact standard typography, and clean one-click PDF generation. |
-| **Command Palette** | `⌘K` / `Ctrl+K` palette to jump between chapters, open the resume, switch theme/language, or copy the email. Filtering logic is pure and unit-tested (`src/lib/os-commands.ts`). |
+| **Command Palette** | `⌘K` / `Ctrl+K` palette to jump between sections, open the resume, switch theme/language, or copy the email. Filtering logic is pure and unit-tested (`src/lib/os-commands.ts`). |
 | **Build-time OG Image** | `src/app/og-image.png/route.tsx` renders the 1200×630 social preview with `next/og` during `next build`. |
 | **Bilingual Data Synchronization** | Seamless EN/VI localized state transitions backed by Vitest unit tests verifying bilingual schema symmetry. |
 | **Zero-Cookie Privacy Telemetry** | 100% client-side in-memory interaction inspector. Zero third-party trackers, no analytics pixels, no IP persistence, and no cookies. |
@@ -66,17 +67,16 @@ satohjiro.github.io/
 │   │   └── sitemap.ts            # Dynamic XML sitemap generator
 │   ├── components/
 │   │   ├── analytics/            # In-memory client-side telemetry inspector
-│   │   ├── editorial/            # Header, hero, chapter header, modal, command palette
+│   │   ├── editorial/            # Command palette
 │   │   ├── icons/                # Brand SVG icons (GitHub, LinkedIn)
-│   │   ├── layout/               # Footer, Theme & Language toggles
-│   │   ├── resume/               # ATS interactive resume modal
-│   │   └── sections/             # About, Experience, Projects, Skills, Honors, Contact
+│   │   ├── layout/               # Header and footer
+│   │   └── sections/             # Hero, Work, Experience, Skills, About, Contact
 │   ├── config/
 │   │   ├── seo.ts                # JSON-LD Schema definitions (Person & WebSite)
 │   │   └── site.ts               # Site metadata, routes, and navigation items
 │   ├── data/
-│   │   ├── editorial-content.ts  # EN/VI UI copy (hero, chapters, palette)
-│   │   └── portfolio-content.ts  # Single source of truth for EN/VI portfolio data
+│   │   ├── portfolio-content.ts  # Single source of truth for EN/VI career data
+│   │   └── ui-content.ts         # EN/VI interface copy
 │   ├── hooks/                    # Custom hooks (Language, Telemetry, Scroll spy, Palette)
 │   ├── lib/                      # Core utilities and telemetry handlers
 │   └── types/                    # TypeScript interfaces and domain schemas
