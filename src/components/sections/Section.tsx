@@ -5,12 +5,14 @@ interface SectionProps {
   title: string;
   intro?: string;
   aside?: ReactNode;
+  /** Sets the section on the panel colour, to separate it from its neighbours. */
+  shaded?: boolean;
   children: ReactNode;
 }
 
-export function Section({ id, title, intro, aside, children }: SectionProps) {
+export function Section({ id, title, intro, aside, shaded, children }: SectionProps) {
   return (
-    <section id={id} className="border-t">
+    <section id={id} className={`border-t ${shaded ? "bg-panel" : ""}`}>
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-14">
           <div>

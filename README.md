@@ -147,7 +147,7 @@ This repository enforces strict security and data protection standards:
 
 If you identify any security issues, vulnerabilities, or unintentional credential exposure within this repository, please report it responsibly:
 
-- **Security Contact**: Open a private advisory on GitHub via **Security** → **Advisories** → **Report a vulnerability**, or email `trananhq2345@gmail.com` with the subject `[SECURITY ISSUE] satohjiro.github.io`.
+- **Security Contact**: Open a private advisory on GitHub via **Security** → **Advisories** → **Report a vulnerability**, or email `anhnguyen01.dev@gmail.com` with the subject `[SECURITY ISSUE] satohjiro.github.io`.
 - Please include reproduction steps and avoid opening public issues for sensitive security reports until remediation is completed.
 
 ---
@@ -157,4 +157,4 @@ If you identify any security issues, vulnerabilities, or unintentional credentia
 - **Website**: [https://satohjiro.github.io/](https://satohjiro.github.io/)
 - **LinkedIn**: [linkedin.com/in/satohjiro](https://www.linkedin.com/in/satohjiro/)
 - **GitHub**: [github.com/SatohJiro](https://github.com/SatohJiro)
-- **Email**: [trananhq2345@gmail.com](mailto:trananhq2345@gmail.com)
+- **Email**: [anhnguyen01.dev@gmail.com](mailto:anhnguyen01.dev@gmail.com)

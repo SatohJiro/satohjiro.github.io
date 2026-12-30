@@ -1,6 +1,7 @@
 "use client";
 
-import { experience } from "@/data/portfolio-content";
+import { resumePath, siteConfig } from "@/config/site";
+import { contact, experience } from "@/data/portfolio-content";
 import { ui } from "@/data/ui-content";
 import { useLanguage } from "@/hooks/useLanguage";
 import { careerSpan, monthsInclusive } from "@/lib/career";
@@ -14,7 +15,7 @@ const years = [2023, 2024, 2025, 2026].map((year) => ({
   year,
   left: ((monthsInclusive(span.start, `${year}-01`) - 1) / scale) * 100,
 }));
-const fills = ["bg-tint", "bg-tint-strong", "bg-accent"];
+const fills = ["bg-tint-strong", "bg-mid", "bg-accent"];
 
 function RoleText({ role }: { role: Experience }) {
   const { t } = useLanguage();
@@ -32,19 +33,51 @@ export function Hero() {
 
   return (
     <section id="home" className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col justify-between gap-14 px-5 pb-10 pt-14 sm:px-8 lg:pt-20">
-      <div>
-        <h1 className="max-w-6xl text-[clamp(2.2rem,6.2vw,5.25rem)] font-semibold leading-[1.16] tracking-[-0.035em]">
-          {t(ui.hero.title)}
-        </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{t(ui.hero.description)}</p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a href="#projects" className="rounded-md bg-accent px-6 py-3.5 font-medium text-on-accent transition-opacity hover:opacity-90">
-            {t(ui.hero.work)}
-          </a>
-          <a href={`/resume/?lang=${language}`} className="rounded-md border border-accent px-6 py-3.5 font-medium text-accent transition-colors hover:bg-panel">
-            {t(ui.hero.resume)}
-          </a>
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_20rem] lg:items-end">
+        <div>
+          <h1 className="max-w-6xl text-[clamp(2.2rem,6.2vw,5.25rem)] font-semibold leading-[1.16] tracking-[-0.035em]">
+            {t(ui.hero.title)}
+          </h1>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{t(ui.hero.description)}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#projects" className="rounded-md bg-accent px-6 py-3.5 font-medium text-on-accent transition-opacity hover:opacity-90">
+              {t(ui.hero.work)}
+            </a>
+            <a href={resumePath[language]} className="rounded-md border border-accent px-6 py-3.5 font-medium text-accent transition-colors hover:bg-panel">
+              {t(ui.hero.resume)}
+            </a>
+          </div>
         </div>
+
+        <dl className="space-y-4 lg:border-l lg:pl-8">
+          <div>
+            <dt className="text-sm text-muted">{t(ui.hero.location)}</dt>
+            <dd className="mt-0.5 font-medium">{t(contact.location)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">{t(ui.hero.arrangement)}</dt>
+            <dd className="mt-0.5 font-medium">On-site, hybrid, remote</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Email</dt>
+            <dd className="mt-0.5 font-medium">
+              <a href={siteConfig.links.email} className="break-all text-accent underline underline-offset-4 hover:decoration-2">
+                {contact.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">{t(ui.hero.profiles)}</dt>
+            <dd className="mt-0.5 flex gap-5 font-medium">
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4 hover:decoration-2">
+                LinkedIn
+              </a>
+              <a href={contact.github} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4 hover:decoration-2">
+                GitHub
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
 
       <figure>

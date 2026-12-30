@@ -31,10 +31,12 @@ export function WorkSection() {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-              <p className="mt-6 border-l-4 border-accent pl-4 font-medium leading-relaxed">
-                <span className="sr-only">{t(ui.work.result)}: </span>
-                {t(study.result)}
-              </p>
+              {study.result && (
+                <p className="mt-6 border-l-4 border-accent pl-4 font-medium leading-relaxed">
+                  <span className="sr-only">{t(ui.work.result)}: </span>
+                  {t(study.result)}
+                </p>
+              )}
               {study.href && (
                 <a href={study.href} target="_blank" rel="noopener noreferrer" className={`mt-6 ${outbound}`} onClick={() => telemetry.track("click", `case_${study.id}`)}>
                   {t(ui.work.visit)}

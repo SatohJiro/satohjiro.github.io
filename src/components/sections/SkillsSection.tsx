@@ -32,19 +32,19 @@ export function SkillsSection() {
           {stackMatrix.map((group) => (
             <Fragment key={group.id}>
               <tr>
-                <th scope="colgroup" colSpan={matrixProjects.length + 1} className="border-t border-ink/40 pb-1.5 pt-5 text-sm font-normal text-muted">
+                <th scope="colgroup" colSpan={matrixProjects.length + 1} className="border-t pb-1.5 pt-5 text-sm font-normal text-muted">
                   {t(group.label)}
                 </th>
               </tr>
               {group.rows.map((row) => (
                 <tr key={row.name} className="group">
-                  <th scope="row" className="py-1.5 font-medium">
+                  <th scope="row" className="py-1.5 font-medium transition-colors group-hover:bg-panel">
                     {row.name}
                   </th>
                   {matrixProjects.map((p) => (
                     <td key={p.id} onMouseEnter={() => setColumn(p.id)} className={`px-3 py-1.5 transition-colors group-hover:bg-panel ${column === p.id ? "bg-panel" : ""}`}>
                       {row.projects.includes(p.id) ? (
-                        <span className="block h-4 rounded-sm bg-accent">
+                        <span className="block size-3.5 rounded-full bg-accent">
                           <span className="sr-only">{t(ui.skills.used)}</span>
                         </span>
                       ) : null}

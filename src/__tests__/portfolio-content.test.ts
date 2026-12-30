@@ -100,6 +100,7 @@ describe("structure", () => {
   });
 
   it("lists contact details, awards and resume skills", () => {
+    expect(contact.email).toBe("anhnguyen01.dev@gmail.com");
     expect(siteConfig.links.email).toBe(`mailto:${contact.email}`);
     expect(awards).toHaveLength(3);
     expect(resumeSkills.length).toBeGreaterThan(2);

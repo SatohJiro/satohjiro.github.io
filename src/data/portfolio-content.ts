@@ -14,7 +14,7 @@ import type {
 
 export const contact = {
   phone: "(+84) 98 970 2459",
-  email: "trananhq2345@gmail.com",
+  email: "anhnguyen01.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/satohjiro/",
   github: "https://github.com/SatohJiro",
   portfolio: "https://satohjiro.github.io/",
@@ -22,8 +22,8 @@ export const contact = {
 };
 
 export const summary: Localized = {
-  en: "Software Engineer with nearly 4 years of experience building enterprise web products, from NTT Docomo's ahamo mobile service to CRM, HR and wealth management systems. Strongest in React, TypeScript and Vue.js, with hands-on backend work in Spring Boot and FastAPI. Used to delivering against written specifications for Japanese clients. Available to start immediately.",
-  vi: "Kỹ sư phần mềm với gần 4 năm kinh nghiệm phát triển sản phẩm web cho doanh nghiệp, từ dịch vụ di động ahamo của NTT Docomo đến hệ thống CRM, nhân sự và quản lý tài sản. Mạnh nhất ở React, TypeScript và Vue.js, đồng thời trực tiếp làm backend với Spring Boot và FastAPI. Quen bàn giao theo tài liệu đặc tả cho khách hàng Nhật Bản. Có thể nhận việc ngay.",
+  en: "Software Engineer with nearly 4 years of experience in enterprise web development. Strong in frontend with React, TypeScript and Vue.js, with backend experience in Spring Boot and FastAPI. Projects include ahamo for NTT Docomo and CRM, HR and wealth management systems. Available to start immediately.",
+  vi: "Kỹ sư phần mềm với gần 4 năm kinh nghiệm phát triển web cho doanh nghiệp. Thế mạnh là frontend với React, TypeScript và Vue.js, có kinh nghiệm backend với Spring Boot và FastAPI. Đã tham gia dự án ahamo của NTT Docomo, các hệ thống CRM, nhân sự và quản lý tài sản. Có thể đi làm ngay.",
 };
 
 export const experience: Experience[] = [
@@ -35,25 +35,22 @@ export const experience: Experience[] = [
     start: "2024-09",
     end: "2026-11",
     dates: { en: "Sep 2024 – Nov 2026", vi: "09/2024 – 11/2026" },
-    domain: { en: "Telecom for a Japanese client, internal HR", vi: "Viễn thông cho khách hàng Nhật, nhân sự nội bộ" },
-    summary: {
-      en: "Frontend delivery for a Japanese telecom client, and end-to-end ownership of an internal HR product.",
-      vi: "Phát triển frontend cho khách hàng viễn thông Nhật Bản và phụ trách trọn vẹn một sản phẩm nhân sự nội bộ.",
-    },
+    domain: { en: "Telecom project for a Japanese client, internal HR software", vi: "Dự án viễn thông cho khách hàng Nhật, phần mềm nhân sự nội bộ" },
+    summary: { en: "Frontend development for NTT Docomo's ahamo, plus an internal HR application I designed and built.", vi: "Phát triển frontend cho dự án ahamo của NTT Docomo, đồng thời thiết kế và xây dựng phần mềm nhân sự nội bộ." },
     projects: [
       {
         name: "ahamo (NTT Docomo)",
         caseStudy: "ahamo",
         points: {
           en: [
-            "Built responsive, accessible interfaces for plan signup and account management within a micro-frontend architecture.",
-            "Clarified requirements, scope and technical feasibility with the Japanese partner team.",
-            "Wrote test specifications, technical design documents and user documentation to the client's delivery standards.",
+            "Developed responsive, accessible interfaces for plan signup and account management in a micro-frontend architecture.",
+            "Worked with the Japanese team to clarify requirements and assess technical feasibility.",
+            "Wrote test specifications, technical design documents and user documentation to the client's standards.",
           ],
           vi: [
-            "Xây dựng giao diện responsive, dễ tiếp cận cho luồng đăng ký gói cước và quản lý tài khoản trong kiến trúc micro-frontend.",
-            "Làm rõ yêu cầu, phạm vi và tính khả thi kỹ thuật cùng đội ngũ đối tác Nhật Bản.",
-            "Viết đặc tả kiểm thử, tài liệu thiết kế kỹ thuật và tài liệu người dùng theo tiêu chuẩn bàn giao của khách hàng.",
+            "Phát triển giao diện đăng ký gói cước và quản lý tài khoản, responsive và hỗ trợ accessibility, trong kiến trúc micro-frontend.",
+            "Trao đổi với phía Nhật để làm rõ yêu cầu và đánh giá tính khả thi về kỹ thuật.",
+            "Viết test specification, tài liệu thiết kế kỹ thuật và tài liệu người dùng theo tiêu chuẩn của khách hàng.",
           ],
         },
         technologies: ["Vue.js", "React", "TypeScript", "Micro-frontend", "CMS Webrelease"],
@@ -63,14 +60,14 @@ export const experience: Experience[] = [
         caseStudy: "heso-hrm",
         points: {
           en: [
-            "Designed and delivered a leave-management MVP in 2 weeks; about 20 internal staff use it.",
-            "Built the React frontend and the Spring Boot REST APIs, with access control through Spring Security.",
-            "Managed the PostgreSQL schema with Flyway migrations and tested the backend with JUnit 5.",
+            "Designed and built a leave-management MVP in 2 weeks, used by about 20 internal staff.",
+            "Developed the React frontend and Spring Boot REST APIs, with authorization in Spring Security.",
+            "Managed the PostgreSQL schema with Flyway and tested the backend with JUnit 5.",
           ],
           vi: [
-            "Thiết kế và triển khai MVP quản lý nghỉ phép trong 2 tuần, khoảng 20 nhân viên nội bộ sử dụng.",
-            "Xây dựng frontend React và REST API bằng Spring Boot, phân quyền qua Spring Security.",
-            "Quản lý schema PostgreSQL bằng Flyway và kiểm thử backend với JUnit 5.",
+            "Thiết kế và xây dựng MVP quản lý nghỉ phép trong 2 tuần, khoảng 20 nhân viên nội bộ sử dụng.",
+            "Phát triển frontend bằng React và REST API bằng Spring Boot, phân quyền với Spring Security.",
+            "Quản lý schema PostgreSQL bằng Flyway, viết test backend với JUnit 5.",
           ],
         },
         technologies: ["Java 21", "Spring Boot 3", "PostgreSQL 16", "React 18", "TypeScript", "TanStack Query", "Docker", "AWS S3"],
@@ -86,24 +83,21 @@ export const experience: Experience[] = [
     end: "2024-09",
     dates: { en: "Jan 2024 – Sep 2024", vi: "01/2024 – 09/2024" },
     domain: { en: "Enterprise CRM", vi: "CRM doanh nghiệp" },
-    summary: {
-      en: "Frontend for an enterprise sales platform. Named Rookie of the Year 2024.",
-      vi: "Phát triển frontend cho nền tảng bán hàng doanh nghiệp. Đạt danh hiệu Nhân viên mới xuất sắc 2024.",
-    },
+    summary: { en: "Frontend development for a CRM system. Rookie of the Year 2024.", vi: "Phát triển frontend cho hệ thống CRM. Nhân viên mới xuất sắc năm 2024." },
     projects: [
       {
         name: "Salesforce-CRM",
         caseStudy: "salesforce-crm",
         points: {
           en: [
-            "Built reusable React and TypeScript components for enterprise sales workflows.",
-            "Restructured state with Redux Toolkit, Zustand and Context API to cut unnecessary re-renders.",
-            "Integrated REST APIs with input validation and clear error states.",
+            "Built reusable React and TypeScript components for sales workflows.",
+            "Reorganized state with Redux Toolkit, Zustand and Context API to reduce unnecessary re-renders.",
+            "Integrated REST APIs, including data validation and error handling.",
           ],
           vi: [
-            "Xây dựng component React và TypeScript tái sử dụng cho quy trình bán hàng doanh nghiệp.",
-            "Tổ chức lại state với Redux Toolkit, Zustand và Context API để giảm các lần render thừa.",
-            "Tích hợp REST API, kiểm tra dữ liệu đầu vào và hiển thị trạng thái lỗi rõ ràng.",
+            "Xây dựng các component React, TypeScript dùng lại được cho quy trình bán hàng.",
+            "Tổ chức lại state với Redux Toolkit, Zustand và Context API để giảm re-render không cần thiết.",
+            "Tích hợp REST API, kiểm tra dữ liệu và xử lý lỗi trên giao diện.",
           ],
         },
         technologies: ["React", "TypeScript", "Redux Toolkit", "Zustand", "Context API"],
@@ -118,34 +112,43 @@ export const experience: Experience[] = [
     start: "2023-01",
     end: "2023-12",
     dates: { en: "Jan 2023 – Dec 2023", vi: "01/2023 – 12/2023" },
-    domain: { en: "AI tooling, wealth management, NFT", vi: "Công cụ AI, quản lý tài sản, NFT" },
-    summary: {
-      en: "Full-stack work across three products, from an award-winning AI tool to enterprise wealth management.",
-      vi: "Làm full-stack trên ba sản phẩm, từ công cụ AI đạt giải đến hệ thống quản lý tài sản doanh nghiệp.",
-    },
+    domain: { en: "AI tool, wealth management, NFT", vi: "Công cụ AI, quản lý tài sản, NFT" },
+    summary: { en: "Frontend and backend work on three projects: an AI tool, a wealth management system and NFT marketplaces.", vi: "Tham gia cả frontend và backend trong ba dự án: công cụ AI, hệ thống quản lý tài sản và sàn NFT." },
     projects: [
       {
         name: "GPT Code Generator",
         caseStudy: "gpt-code-generator",
         points: {
-          en: ["Built a FastAPI and RabbitMQ service that turns prompts into web code with GPT-4. Third place, AI Got Talent 2023."],
-          vi: ["Xây dựng dịch vụ FastAPI và RabbitMQ chuyển câu lệnh thành mã web bằng GPT-4. Giải Ba AI Got Talent 2023."],
+          en: [
+            "Developed a tool that generates web code from prompts with GPT-4, using FastAPI and RabbitMQ. Third place, AI Got Talent 2023.",
+          ],
+          vi: [
+            "Phát triển công cụ sinh mã web từ prompt với GPT-4, dùng FastAPI và RabbitMQ. Giải Ba AI Got Talent 2023.",
+          ],
         },
         technologies: ["Python", "FastAPI", "RabbitMQ", "OpenAI GPT-4 API", "Next.js", "Firebase"],
       },
       {
         name: "GBST Wealth Management",
         points: {
-          en: ["Maintained financial modules and built reusable React components for an enterprise wealth platform."],
-          vi: ["Bảo trì các module tài chính và xây dựng component React tái sử dụng cho nền tảng quản lý tài sản doanh nghiệp."],
+          en: [
+            "Maintained financial modules and built reusable React components.",
+          ],
+          vi: [
+            "Bảo trì các module tài chính và xây dựng component React dùng lại được.",
+          ],
         },
         technologies: ["React", "Java Spring Boot"],
       },
       {
         name: "NFT Marketplaces",
         points: {
-          en: ["Built transaction APIs and server-side business logic with NestJS and PostgreSQL."],
-          vi: ["Xây dựng API giao dịch và logic nghiệp vụ phía server với NestJS và PostgreSQL."],
+          en: [
+            "Developed transaction APIs and server-side business logic with NestJS and PostgreSQL.",
+          ],
+          vi: [
+            "Phát triển API giao dịch và xử lý nghiệp vụ phía server với NestJS, PostgreSQL.",
+          ],
         },
         technologies: ["NestJS", "PostgreSQL", "Next.js", "Solidity"],
       },
@@ -163,32 +166,23 @@ export const caseStudies: CaseStudy[] = [
     id: "heso-hrm",
     name: "Heso HRM",
     company: "Hero Solutions",
-    title: {
-      en: "A leave-management product, designed and delivered in two weeks",
-      vi: "Sản phẩm quản\u00a0lý nghỉ\u00a0phép, thiết\u00a0kế và hoàn\u00a0thành trong hai\u00a0tuần",
-    },
+    title: { en: "Internal leave-management application", vi: "Phần mềm quản lý nghỉ phép nội bộ" },
     role: { en: "Design, frontend and backend", vi: "Thiết kế, frontend và backend" },
     period: "2024–2026",
-    context: {
-      en: "An internal product where staff manage their leave. I took it from system design to a working MVP.",
-      vi: "Sản phẩm nội bộ để nhân viên quản lý nghỉ phép. Tôi phụ trách từ thiết kế hệ thống đến bản MVP hoạt động.",
-    },
+    context: { en: "I designed the system and built both the frontend and the backend. The MVP took 2 weeks.", vi: "Tôi thiết kế hệ thống và làm cả frontend lẫn backend. Bản MVP hoàn thành trong 2 tuần." },
     points: {
       en: [
-        "Structured the backend as a modular monolith: a single deployment, with clear boundaries between modules.",
-        "Handled server state with TanStack Query, separate from interface state in React.",
-        "Versioned the database schema with Flyway and tested the backend with JUnit 5.",
+        "The backend is a modular monolith in Java 21 and Spring Boot 3, with authorization in Spring Security.",
+        "The frontend uses React and TypeScript, with TanStack Query for data from the API.",
+        "The PostgreSQL schema is managed with Flyway, and the backend is tested with JUnit 5.",
       ],
       vi: [
-        "Tổ chức backend theo modular monolith: triển khai một khối duy nhất, ranh giới giữa các module rõ ràng.",
-        "Quản lý server state bằng TanStack Query, tách khỏi state giao diện trong React.",
-        "Quản lý phiên bản schema bằng Flyway và kiểm thử backend với JUnit 5.",
+        "Backend theo kiến trúc modular monolith với Java 21 và Spring Boot 3, phân quyền bằng Spring Security.",
+        "Frontend dùng React, TypeScript và quản lý dữ liệu từ API với TanStack Query.",
+        "Schema PostgreSQL được quản lý bằng Flyway, backend có test với JUnit 5.",
       ],
     },
-    result: {
-      en: "Delivered in 2 weeks and used by about 20 internal staff.",
-      vi: "Hoàn thành trong 2 tuần, khoảng 20 nhân viên nội bộ sử dụng.",
-    },
+    result: { en: "Used by about 20 internal staff.", vi: "Khoảng 20 nhân viên nội bộ sử dụng." },
     layers: [
       {
         label: interfaceLayer,
@@ -226,31 +220,21 @@ export const caseStudies: CaseStudy[] = [
     id: "ahamo",
     name: "ahamo, NTT Docomo",
     company: "Hero Solutions",
-    title: {
-      en: "Plan signup and account screens for a Japanese mobile carrier",
-      vi: "Màn hình đăng\u00a0ký gói\u00a0cước và tài\u00a0khoản cho nhà\u00a0mạng Nhật\u00a0Bản",
-    },
+    title: { en: "Plan signup and account management for ahamo", vi: "Đăng ký gói cước và quản lý tài khoản trên ahamo" },
     role: { en: "Frontend", vi: "Frontend" },
     period: "2024–2026",
-    context: {
-      en: "ahamo is NTT Docomo's online mobile service. Customers choose a plan and manage their account on the web, on whatever device they have.",
-      vi: "ahamo là dịch vụ di động trực tuyến của NTT Docomo. Khách hàng chọn gói cước và quản lý tài khoản trên web, bằng bất kỳ thiết bị nào.",
-    },
+    context: { en: "ahamo is NTT Docomo's online mobile service in Japan. I worked on the frontend for plan signup and account management.", vi: "ahamo là dịch vụ di động trực tuyến của NTT Docomo tại Nhật Bản. Tôi tham gia phát triển frontend cho phần đăng ký gói cước và quản lý tài khoản." },
     points: {
       en: [
-        "Built responsive, accessible screens in Vue.js and React as modules of a micro-frontend.",
-        "Worked through requirements and feasibility with the Japanese partner team before building.",
-        "Wrote the test specifications and design documents that went with the code.",
+        "Developed responsive, accessible interfaces with Vue.js and React in a micro-frontend architecture.",
+        "Discussed requirements and technical feasibility with the Japanese team.",
+        "Wrote test specifications, design documents and user documentation to the client's standards.",
       ],
       vi: [
-        "Xây dựng màn hình responsive, dễ tiếp cận bằng Vue.js và React dưới dạng module của micro-frontend.",
-        "Làm rõ yêu cầu và tính khả thi với đội ngũ đối tác Nhật Bản trước khi triển khai.",
-        "Viết đặc tả kiểm thử và tài liệu thiết kế đi kèm mã nguồn.",
+        "Phát triển giao diện responsive, hỗ trợ accessibility bằng Vue.js và React trong kiến trúc micro-frontend.",
+        "Trao đổi với phía Nhật về yêu cầu và tính khả thi kỹ thuật.",
+        "Viết test specification, tài liệu thiết kế và tài liệu người dùng theo tiêu chuẩn của khách hàng.",
       ],
-    },
-    result: {
-      en: "Delivered to the client's documentation standards on a public consumer service.",
-      vi: "Bàn giao theo tiêu chuẩn tài liệu của khách hàng, trên một dịch vụ công khai cho người dùng cuối.",
     },
     layers: [
       {
@@ -280,32 +264,23 @@ export const caseStudies: CaseStudy[] = [
     id: "salesforce-crm",
     name: "Salesforce-CRM",
     company: "Nexus Zone",
-    title: {
-      en: "Reusable components and leaner state for an enterprise CRM",
-      vi: "Component tái sử dụng và state gọn hơn cho CRM doanh nghiệp",
-    },
+    title: { en: "Frontend for an enterprise CRM", vi: "Frontend cho hệ thống CRM doanh nghiệp" },
     role: { en: "Frontend", vi: "Frontend" },
     period: "2024",
-    context: {
-      en: "A web CRM for enterprise sales, covering customer tracking, sales workflows and reporting screens.",
-      vi: "CRM trên web cho bán hàng doanh nghiệp, gồm theo dõi khách hàng, quy trình bán hàng và màn hình báo cáo.",
-    },
+    context: { en: "A web CRM covering customer tracking, sales workflows and reports.", vi: "Hệ thống CRM trên web, gồm theo dõi khách hàng, quy trình bán hàng và báo cáo." },
     points: {
       en: [
-        "Built the shared React and TypeScript components behind the sales workflows.",
-        "Restructured state across Redux Toolkit, Zustand and Context API, so fewer components re-render on each change.",
-        "Connected the screens to REST APIs, with validation and clear error states.",
+        "Built React and TypeScript components that are reused across sales workflows.",
+        "Reorganized state with Redux Toolkit, Zustand and Context API to reduce unnecessary re-renders.",
+        "Integrated REST APIs, including data validation and error handling.",
       ],
       vi: [
-        "Xây dựng bộ component React và TypeScript dùng chung cho các quy trình bán hàng.",
-        "Tổ chức lại state giữa Redux Toolkit, Zustand và Context API để mỗi thay đổi kéo theo ít component render lại hơn.",
-        "Kết nối màn hình với REST API, có kiểm tra dữ liệu và trạng thái lỗi rõ ràng.",
+        "Xây dựng các component React, TypeScript dùng chung cho quy trình bán hàng.",
+        "Tổ chức lại state với Redux Toolkit, Zustand và Context API để giảm re-render không cần thiết.",
+        "Tích hợp REST API, kiểm tra dữ liệu và xử lý lỗi trên giao diện.",
       ],
     },
-    result: {
-      en: "Named Rookie of the Year 2024 at Nexus Zone.",
-      vi: "Đạt danh hiệu Nhân viên mới xuất sắc 2024 tại Nexus Zone.",
-    },
+    result: { en: "Rookie of the Year 2024, Nexus Zone.", vi: "Nhân viên mới xuất sắc năm 2024 tại Nexus Zone." },
     layers: [
       {
         label: interfaceLayer,
@@ -331,26 +306,20 @@ export const caseStudies: CaseStudy[] = [
     id: "gpt-code-generator",
     name: "GPT Code Generator",
     company: "TMA Solutions",
-    title: {
-      en: "From a written prompt to working web code",
-      vi: "Từ câu mô tả đến mã web chạy được",
-    },
+    title: { en: "Generating web code from prompts", vi: "Công cụ sinh mã web từ prompt" },
     role: { en: "Full-stack", vi: "Full-stack" },
     period: "2023",
-    context: {
-      en: "An AI tool: describe a page in plain language, and get web code you can preview and edit.",
-      vi: "Công cụ AI: mô tả trang web bằng ngôn ngữ thường ngày và nhận mã nguồn để xem thử, chỉnh sửa.",
-    },
+    context: { en: "Users describe a web page, the system generates the code with GPT-4, and they can preview and edit it.", vi: "Người dùng mô tả trang web, hệ thống sinh mã bằng GPT-4 rồi cho xem thử và chỉnh sửa." },
     points: {
       en: [
-        "Put generation on a RabbitMQ queue, so a slow model call never holds an HTTP request open.",
-        "Designed the prompt templates that turn a description into web code with GPT-4.",
-        "Built the Next.js interface and stored results in Firebase.",
+        "Developed the FastAPI backend, with RabbitMQ handling generation requests asynchronously.",
+        "Wrote the prompt templates and integrated the GPT-4 API.",
+        "Built the interface with Next.js and stored data in Firebase.",
       ],
       vi: [
-        "Đưa việc sinh mã vào hàng đợi RabbitMQ để lời gọi mô hình chậm không giữ HTTP request.",
-        "Thiết kế mẫu prompt chuyển mô tả thành mã web với GPT-4.",
-        "Xây dựng giao diện Next.js và lưu kết quả trên Firebase.",
+        "Phát triển backend với FastAPI, dùng RabbitMQ để xử lý bất đồng bộ các yêu cầu sinh mã.",
+        "Viết prompt mẫu và tích hợp GPT-4 API.",
+        "Xây dựng giao diện bằng Next.js, lưu dữ liệu trên Firebase.",
       ],
     },
     result: { en: "Third place, AI Got Talent 2023.", vi: "Giải Ba AI Got Talent 2023." },
@@ -385,33 +354,24 @@ export const otherProjects: OtherProject[] = [
     name: { en: "Thesis management system", vi: "Hệ thống quản lý luận văn tốt nghiệp" },
     origin: { en: "Graduation project, Nong Lam University", vi: "Đồ án tốt nghiệp, ĐH Nông Lâm TP.HCM" },
     year: "2023",
-    description: {
-      en: "Role-based workspace for students, lecturers and administrators. Doc2Vec flags topics that mean the same thing in different words.",
-      vi: "Phân quyền cho sinh viên, giảng viên và quản trị viên. Doc2Vec phát hiện các đề tài trùng ý dù viết khác câu chữ.",
-    },
+    description: { en: "Thesis management with separate roles for students, lecturers and administrators. Uses Doc2Vec to detect overlapping topics.", vi: "Quản lý luận văn với phân quyền cho sinh viên, giảng viên và quản trị viên. Dùng Doc2Vec để phát hiện đề tài trùng lặp về nội dung." },
     technologies: ["React", "Spring Boot", "MySQL", "Doc2Vec"],
   },
   {
     id: "this-site",
     name: { en: "This portfolio", vi: "Trang portfolio này" },
-    origin: { en: "Personal, AI-assisted development", vi: "Cá nhân, phát triển với AI hỗ trợ" },
+    origin: { en: "Personal project, built with AI assistance", vi: "Dự án cá nhân, có sử dụng AI hỗ trợ" },
     year: "2026",
-    description: {
-      en: "Bilingual static site with content rules checked by automated tests and a GitHub Actions release.",
-      vi: "Trang tĩnh song ngữ, quy tắc nội dung được kiểm tra tự động và phát hành bằng GitHub Actions.",
-    },
+    description: { en: "Static site in English and Vietnamese, built and deployed with GitHub Actions.", vi: "Trang tĩnh song ngữ Việt - Anh, build và deploy bằng GitHub Actions." },
     technologies: ["Next.js", "TypeScript", "GitHub Actions"],
     href: "https://github.com/SatohJiro/satohjiro.github.io",
   },
   {
     id: "sudoku",
     name: { en: "Sudoku solver with a genetic algorithm", vi: "Giải Sudoku bằng giải thuật di truyền" },
-    origin: { en: "Personal", vi: "Cá nhân" },
+    origin: { en: "Personal project", vi: "Dự án cá nhân" },
     year: "2022",
-    description: {
-      en: "Encodes a grid as a chromosome and evolves it towards a valid solution.",
-      vi: "Mã hóa bảng Sudoku thành nhiễm sắc thể và tiến hóa dần đến lời giải hợp lệ.",
-    },
+    description: { en: "Solves Sudoku puzzles with a genetic algorithm written in Java.", vi: "Chương trình Java giải Sudoku bằng giải thuật di truyền." },
     technologies: ["Java"],
     href: "https://github.com/SatohJiro/Genetic_algorithm_SudokuGame",
   },
@@ -501,27 +461,27 @@ export const resumeSkills: { label: Localized; items: string[] }[] = [
 
 export const practices: { id: string; title: Localized; text: Localized }[] = [
   {
-    id: "write",
-    title: { en: "Agree in writing first", vi: "Thống nhất bằng văn bản trước" },
+    id: "requirements",
+    title: { en: "Clarify requirements early", vi: "Làm rõ yêu cầu từ đầu" },
     text: {
-      en: "On ahamo, design documents and test specifications were part of the delivery. I still start there, because a gap costs less on paper than in review.",
-      vi: "Ở ahamo, tài liệu thiết kế và đặc tả kiểm thử là một phần của bản bàn giao. Tôi vẫn bắt đầu từ đó, vì sửa lỗ hổng trên giấy rẻ hơn khi đã review code.",
+      en: "ahamo required test specifications and design documents, so I am used to writing things down and agreeing on them before I code.",
+      vi: "Dự án ahamo yêu cầu đầy đủ test specification và tài liệu thiết kế, nên tôi quen viết ra và thống nhất trước khi code.",
     },
   },
   {
-    id: "small",
-    title: { en: "Ship the smallest useful version", vi: "Đưa ra bản nhỏ nhất dùng được" },
+    id: "simple",
+    title: { en: "Keep the architecture simple", vi: "Giữ kiến trúc đơn giản" },
     text: {
-      en: "Heso HRM went from design to an MVP in two weeks as one deployable, with module boundaries that leave room to grow.",
-      vi: "Heso HRM đi từ thiết kế đến MVP trong hai tuần với một khối triển khai, còn ranh giới module để dành chỗ mở rộng.",
+      en: "Heso HRM is a modular monolith. That was enough for an internal application, and the MVP was ready in 2 weeks.",
+      vi: "Heso HRM là một modular monolith. Với một ứng dụng nội bộ, như vậy là đủ, và bản MVP hoàn thành trong 2 tuần.",
     },
   },
   {
-    id: "automate",
-    title: { en: "Automate the repeatable part", vi: "Tự động hóa phần lặp lại" },
+    id: "ai",
+    title: { en: "Use AI, and check its output", vi: "Dùng AI và tự kiểm tra kết quả" },
     text: {
-      en: "I use AI tools and automation for repetitive work, then check the result myself. This site's copy rules, for example, run as tests.",
-      vi: "Tôi dùng công cụ AI và tự động hóa cho việc lặp lại, rồi tự kiểm tra kết quả. Ví dụ, quy tắc nội dung của trang này chạy dưới dạng test.",
+      en: "I use AI tools to speed up repetitive work. I still review the code and take responsibility for it.",
+      vi: "Tôi dùng công cụ AI để làm nhanh những việc lặp lại. Code vẫn do tôi review và chịu trách nhiệm.",
     },
   },
 ];
@@ -543,8 +503,8 @@ export const awards: Award[] = [
     organization: { en: "Nexus Zone", vi: "Nexus Zone" },
     year: "2024",
     description: {
-      en: "For frontend work on the Salesforce-CRM project.",
-      vi: "Cho phần việc frontend ở dự án Salesforce-CRM.",
+      en: "For work on the Salesforce-CRM project.",
+      vi: "Ghi nhận đóng góp trong dự án Salesforce-CRM.",
     },
   },
   {
@@ -552,7 +512,7 @@ export const awards: Award[] = [
     title: { en: "Third place, AI Got Talent", vi: "Giải Ba AI Got Talent" },
     organization: { en: "TMA Solutions", vi: "TMA Solutions" },
     year: "2023",
-    description: { en: "For GPT Code Generator.", vi: "Với sản phẩm GPT Code Generator." },
+    description: { en: "Project: GPT Code Generator.", vi: "Dự án GPT Code Generator." },
   },
   {
     id: "valedictorian",

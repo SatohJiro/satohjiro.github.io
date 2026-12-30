@@ -40,7 +40,7 @@ export interface CaseStudy {
   period: string;
   context: Localized;
   points: Localized<string[]>;
-  result: Localized;
+  result?: Localized;
   layers: DiagramLayer[];
   href?: string;
 }
