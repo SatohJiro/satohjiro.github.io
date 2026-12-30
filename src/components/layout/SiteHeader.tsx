@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useTheme } from "next-themes";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { resumePath, siteConfig } from "@/config/site";
 import { ui } from "@/data/ui-content";
 import { useHydrated } from "@/hooks/useHydrated";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 const sectionIds = siteConfig.navItems.map((item) => item.id);
-const iconButton = "rounded-md p-2.5 text-muted transition-colors hover:bg-panel hover:text-ink";
+const iconButton = "size-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-panel hover:text-ink";
 
 export function SiteHeader({ onOpenPalette }: { onOpenPalette: () => void }) {
   const { language, isVi, toggleLanguage, t } = useLanguage();
@@ -44,29 +44,29 @@ export function SiteHeader({ onOpenPalette }: { onOpenPalette: () => void }) {
         </nav>
 
         <div className="flex items-center gap-0.5">
-          <button onClick={onOpenPalette} className={`${iconButton} hidden sm:block`} aria-label={t(ui.nav.search)} title={`${t(ui.nav.search)} (Ctrl K)`}>
+          <button onClick={onOpenPalette} className={`${iconButton} hidden sm:inline-flex`} aria-label={t(ui.nav.search)} title={`${t(ui.nav.search)} (Ctrl K)`}>
             <Search className="size-4" />
           </button>
           <button
             onClick={toggleLanguage}
-            className={`${iconButton} text-sm font-medium leading-4`}
+            className={`${iconButton} inline-flex text-sm font-medium`}
             aria-label={t(ui.nav.language)}
             title={t(ui.nav.language)}
           >
             {language === "vi" ? "EN" : "VI"}
           </button>
-          <button onClick={() => setTheme(dark ? "light" : "dark")} className={iconButton} aria-label={t(ui.nav.theme)} title={t(ui.nav.theme)}>
+          <button onClick={() => setTheme(dark ? "light" : "dark")} className={`${iconButton} inline-flex`} aria-label={t(ui.nav.theme)} title={t(ui.nav.theme)}>
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
           <a
-            href={`/resume/?lang=${language}`}
-            className="ml-2 hidden rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-opacity hover:opacity-90 sm:block"
+            href={resumePath[language]}
+            className="ml-2 hidden rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-on-accent transition-opacity hover:opacity-90 sm:block"
           >
             {t(ui.nav.resume)}
           </a>
           <button
             onClick={() => setMenuOpen((open) => !open)}
-            className={`${iconButton} lg:hidden`}
+            className={`${iconButton} inline-flex lg:hidden`}
             aria-label={t(ui.nav.menu)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -83,7 +83,7 @@ export function SiteHeader({ onOpenPalette }: { onOpenPalette: () => void }) {
               {t(item.label)}
             </a>
           ))}
-          <a href={`/resume/?lang=${language}`} className="block py-3.5 text-lg font-medium text-accent">
+          <a href={resumePath[language]} className="block py-3.5 text-lg font-medium text-accent">
             {t(ui.nav.resume)}
           </a>
         </nav>

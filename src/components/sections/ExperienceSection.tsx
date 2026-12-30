@@ -9,7 +9,7 @@ export function ExperienceSection() {
   const { t } = useLanguage();
 
   return (
-    <Section id="experience" title={t(ui.experience.title)}>
+    <Section id="experience" title={t(ui.experience.title)} shaded>
       {experience.map((role) => (
         <article key={role.id} id={role.id} className="grid gap-x-16 gap-y-6 border-t py-10 lg:grid-cols-[18rem_1fr]">
           <div>

@@ -13,19 +13,21 @@
   --color-on-accent: var(--on-accent);
   --color-tint: var(--tint);
   --color-tint-strong: var(--tint-strong);
+  --color-mid: var(--mid);
 }
 
 @layer base {
   :root {
     --ground: #ffffff;
-    --panel: #eff4f4;
+    --panel: #f1f5f6;
     --ink: #12272c;
     --muted: #4b6168;
     --line: #cfdadb;
-    --accent: #1c6670;
+    --accent: #136577;
     --on-accent: #ffffff;
-    --tint: #cfe1e2;
-    --tint-strong: #a9cacd;
+    --tint: #d9e9ec;
+    --tint-strong: #9cc3cb;
+    --mid: #4f92a1;
   }
 
   .dark {
@@ -36,8 +38,9 @@
     --line: #2d444a;
     --accent: #83c5cb;
     --on-accent: #0f1e22;
-    --tint: #21434a;
-    --tint-strong: #2f5c64;
+    --tint: #1f3f47;
+    --tint-strong: #35626c;
+    --mid: #548e99;
   }
 
   * {
@@ -63,6 +66,12 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   button {

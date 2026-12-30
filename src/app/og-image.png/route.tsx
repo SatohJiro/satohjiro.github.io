@@ -18,16 +18,16 @@ export function GET() {
           color: "#12272c",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34 }}>Nguyen Tran Anh</div>
+        <div style={{ display: "flex", fontSize: 34 }}>Portfolio</div>
         <div style={{ display: "flex", fontSize: 88, letterSpacing: "-0.03em", lineHeight: 1.08 }}>
-          Software engineer for enterprise web products
+          Nguyen Tran Anh, software engineer
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div style={{ display: "flex", gap: 6, height: 32 }}>
-            <div style={{ width: 227, background: "#cfe1e2" }} />
-            <div style={{ width: 151, background: "#a9cacd" }} />
-            <div style={{ width: 510, background: "#1c6670" }} />
-            <div style={{ flexGrow: 1, border: "3px dashed #1c6670" }} />
+            <div style={{ width: 227, background: "#9cc3cb" }} />
+            <div style={{ width: 151, background: "#4f92a1" }} />
+            <div style={{ width: 510, background: "#136577" }} />
+            <div style={{ flexGrow: 1, border: "3px dashed #136577" }} />
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#4b6168" }}>
             <span>React, Vue.js, TypeScript, Spring Boot</span>

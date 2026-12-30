@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { FileDown, Sun, Moon, Languages, Copy } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { resumePath, siteConfig } from "@/config/site";
 import { contact } from "@/data/portfolio-content";
 import { ui } from "@/data/ui-content";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -75,7 +75,7 @@ export function usePaletteCommands() {
       icon: FileDown,
       run: () => {
         telemetry.track("download_cv", "palette");
-        router.push(`/resume/?lang=${language}`);
+        router.push(resumePath[language]);
       },
     },
     {

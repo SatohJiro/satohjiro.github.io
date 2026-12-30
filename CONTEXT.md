@@ -12,7 +12,7 @@
 - **Career bar:** The hero timeline, drawn to scale from role dates by `src/lib/career.ts`.
 - **Skills matrix:** Technology by project (`stackMatrix`). A technology is listed only with a project as evidence.
 - **Command Palette:** `Ctrl+K` / `⌘K` launcher (`CommandPalette.tsx` + `usePaletteCommands.ts`); filtering in `src/lib/os-commands.ts`.
-- **Resume:** `/resume` (`?lang=vi` for Vietnamese), printed to PDF from the browser. Same data as the homepage.
+- **Resume:** `/resume/` (English) and `/resume/vi/`, static HTML, printed to PDF from the browser. Same data as the homepage.
 - **Interaction log:** Browser-only log shown in `PrivacyTelemetryDrawer.tsx`; nothing is sent anywhere.
 - **Pixel Version RPG:** Alternate 8-bit retro gaming edition of the portfolio hosted at `pixel-portfolio-swart.vercel.app`, linked in the footer.
 - **Content honesty rules (tested):** finished roles never read as current; no unverified metrics; no technology without evidence; no implied employment at a client or vendor; no project links to the bare GitHub profile.
@@ -23,7 +23,7 @@
 - `DESIGN_VARIANCE: 4/10` (Disciplined, clean, senior-engineer portfolio).
 - `MOTION_INTENSITY: 5/10` (Micro-animations, smooth hover states, respects `prefers-reduced-motion`).
 - `VISUAL_DENSITY: 6/10` (Comfortable breathing room, compact technical precision).
-- **Palette:** Petrol ink on white (`#12272c` / `#ffffff`) or light on deep petrol (`#e7eff0` / `#0f1e22`), one petrol accent (`#1c6670` / `#83c5cb`). Tokens live in `globals.css`.
+- **Palette:** Petrol ink on white (`#12272c` / `#ffffff`) or light on deep petrol (`#e7eff0` / `#0f1e22`), one petrol accent (`#136577` / `#83c5cb`). Tokens live in `globals.css`.
 - **Type:** Be Vietnam Pro only, weights 400, 500 and 600.
 - **Hero Viewport Discipline:** `min-h-[100dvh]`, 2-line title max, description strictly under 20 words, 4-item stack.
 - **No eyebrows, numbered sections or monospace labels.** One page-load animation: the career bar.

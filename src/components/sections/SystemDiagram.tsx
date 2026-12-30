@@ -5,8 +5,8 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { resolveLocale } from "@/lib/locale";
 import type { CaseStudy } from "@/types";
 
-const mineStyle = "bg-accent text-on-accent";
-const contextStyle = "border border-dashed border-muted text-muted";
+const mineStyle = "border border-accent/50 bg-tint text-ink";
+const contextStyle = "border border-dashed border-muted/70 text-muted";
 
 export function DiagramLegend() {
   const { t } = useLanguage();
@@ -50,7 +50,7 @@ export function SystemDiagram({ study }: { study: CaseStudy }) {
           </div>
           {layer.link && (
             <div className="sm:pl-[8.5rem]">
-              <div className="ml-6 flex min-h-12 items-center border-l-2 border-accent pl-4 text-sm text-muted">{t(layer.link)}</div>
+              <div className="ml-6 flex min-h-12 items-center border-l-2 border-accent/50 pl-4 text-sm text-muted">{t(layer.link)}</div>
             </div>
           )}
         </li>

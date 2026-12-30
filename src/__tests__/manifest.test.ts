@@ -9,7 +9,7 @@ describe("PWA Web App Manifest", () => {
     expect(data.start_url).toBe("/");
     expect(data.display).toBe("standalone");
     expect(data.background_color).toBe("#ffffff");
-    expect(data.theme_color).toBe("#1c6670");
+    expect(data.theme_color).toBe("#136577");
     expect(data.icons?.length).toBeGreaterThanOrEqual(2);
   });
 });
